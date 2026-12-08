@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+
+<title>Aking Pader ng mga Pangarap</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3e8d2;
+    color: #594735;
+    font-family: 'DM Sans', sans-serif;
+    padding: 20px;
+}
+
+/* HEADER */
+
+.header {
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.header small {
+    letter-spacing: 4px;
+    color: #8e806b;
+    font-size: 11px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    margin: 18px 0;
+    color: #68513b;
+}
+
+.header p {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin: auto;
+}
+
+.divider {
+    width: 90px;
+    height: 2px;
+    background: #89947b;
+    margin: 22px auto;
+}
+
+/* BOARD HEADER */
+
+.board-info {
+    max-width: 1100px;
+    margin: 45px auto 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.board-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.board-info p {
+    font-size: 12px;
+    color: #8e806b;
+    margin-top: 5px;
+}
+
+.add-btn {
+    border: none;
+    background: #78856e;
+    color: white;
+    padding: 13px 21px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.add-btn:hover {
+    background: #59644f;
+}
+
+/* BOARD */
+
+.board {
+    max-width: 1100px;
+    margin: auto;
+    columns: 3 240px;
+    column-gap: 20px;
+}
+
+.post {
+    display: inline-block;
+    width: 100%;
+    background: #fffaf0;
+    border: 1px solid #d6c5a8;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    break-inside: avoid;
+    box-shadow: 3px 4px 10px #c8b99f;
+    transition: .3s;
+}
+
+.post:hover {
+    transform: translateY(-4px);
+}
+
+.post img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+}
+
+.post h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 13px 0 7px;
+    font-size: 19px;
+}
+
+.post p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #766753;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 13px;
+    border-top: 1px solid #e6dccb;
+    padding-top: 10px;
+    font-size: 11px;
+    color: #92816d;
+}
+
+.like {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #a36e68;
+}
+
+.like.liked {
+    color: #d34c65;
+}
+
+/* QUOTE */
+
+.quote-card {
+    background: #e6e8d9;
+    padding: 35px 17px;
+    text-align: center;
+    border-radius: 5px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+/* ADD POST MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #fffaf0;
+    padding: 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 18px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbb99b;
+    background: white;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.modal-content textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 12px;
+    color: #8e806b;
+}
+
+@media(max-width:550px) {
+    body {
+        padding: 12px;
+    }
+
+    .board {
+        columns: 2 140px;
+        column-gap: 10px;
+    }
+
+    .post {
+        padding: 8px;
+        margin-bottom: 12px;
+    }
+
+    .post h3 {
+        font-size: 16px;
+    }
+
+    .post p {
+        font-size: 11px;
+    }
+
+    .board-info h2 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <small>✿ AKING PERSONAL NA KOLEKSIYON ✿</small>
+
+    <h1>My Digital Padlet</h1>
+
+    <p>
+        Isang munting espasyo na naglalaman ng aking mga pangarap,
+        mithiin, inspirasyon, at mga bagay na nagbibigay sa akin
+        ng lakas upang magpatuloy sa buhay.
+    </p>
+
+    <div class="divider"></div>
+
+    <p>♡ Mangarap. Manalig. Magsikap. ♡</p>
+
+</header>
+
+<!-- BOARD INFORMATION -->
+
+<section class="board-info">
+
+    <div>
+        <h2>✧ Aking Pader ng Inspirasyon</h2>
+        <p>
+            Mga larawan at mensaheng nagbibigay-inspirasyon sa akin.
+        </p>
+    </div>
+
+    <button class="add-btn" onclick="openModal()">
+        + Magdagdag ng Post
+    </button>
+
+</section>
+
+<!-- POSTS -->
+
+<main class="board" id="board">
+
+    <!-- EDUCATION -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700"
+        alt="Mga mag-aaral na nag-aaral">
+
+        <h3>🎓 Pangarap sa Pag-aaral</h3>
+
+        <p>
+            Pangarap kong makatapos ng pag-aaral, makamit ang
+            aking mga mithiin, at masuklian ang lahat ng
+            sakripisyo ng aking pamilya.
+        </p>
+
+        <div class="post-footer">
+            <span>Edukasyon at Kinabukasan</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- DREAM HOUSE -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700"
+        alt="Magandang tahanan">
+
+        <h3>🏡 Pangarap na Tahanan</h3>
+
+        <p>
+            Nais kong magkaroon ng sariling bahay na puno ng
+            pagmamahal, kapayapaan, at masasayang alaala
+            kasama ang aking pamilya.
+        </p>
+
+        <div class="post-footer">
+            <span>Mga Pangarap</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- QUOTE -->
+
+    <article class="post">
+
+        <div class="quote-card">
+            "Walang pangarap na napakalaki
+            para sa taong may tiyaga,
+            pananalig, at determinasyon."
+
+            <br><br>♡
+        </div>
+
+        <h3>✨ Paalala sa Sarili</h3>
+
+        <p>
+            Huwag susuko sa kabila ng mga pagsubok.
+            Bawat maliit na hakbang ay mahalaga.
+        </p>
+
+        <div class="post-footer">
+            <span>Inspirasyon</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- TRAVEL -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700"
+        alt="Magandang tanawin sa tabing-dagat">
+
+        <h3>✈️ Mga Lugar na Nais Puntahan</h3>
+
+        <p>
+            Pangarap kong makapasyal sa iba't ibang lugar,
+            makakita ng magagandang tanawin, at makaranas
+            ng mga bagong bagay.
+        </p>
+
+        <div class="post-footer">
+            <span>Paglalakbay</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- CAREER -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700"
+        alt="Maayos na lugar ng trabaho">
+
+        <h3>💼 Pangarap na Propesyon</h3>
+
+        <p>
+            Nais kong magkaroon ng magandang trabaho,
+            maging matagumpay sa aking napiling larangan,
+            at magkaroon ng magandang kinabukasan.
+        </p>
+
+        <div class="post-footer">
+            <span>Karera at Tagumpay</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- FAMILY -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700"
+        alt="Pamilyang magkasama">
+
+        <h3>❤️ Para sa Aking Pamilya</h3>
+
+        <p>
+            Isa sa pinakamalaking inspirasyon ko ang aking
+            pamilya. Pangarap kong mabigyan sila ng
+            komportable at masayang buhay.
+        </p>
+
+        <div class="post-footer">
+            <span>Pamilya at Pagmamahal</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- SELF GROWTH -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700"
+        alt="Pagmumuni-muni at personal na pag-unlad">
+
+        <h3>🌷 Pag-unlad ng Sarili</h3>
+
+        <p>
+            Nais kong maging mas matatag, tiwala sa sarili,
+            responsable, at mas mabuting bersyon ng aking sarili
+            sa bawat araw.
+        </p>
+
+        <div class="post-footer">
+            <span>Pagmamahal sa Sarili</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+    <!-- MOTIVATION -->
+
+    <article class="post">
+
+        <img
+        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"
+        alt="Magandang pagsikat ng araw">
+
+        <h3>🌅 Bagong Simula</h3>
+
+        <p>
+            Bawat araw ay bagong pagkakataon upang bumangon,
+            matuto, at mas mapalapit sa mga pangarap na
+            nais kong makamit.
+        </p>
+
+        <div class="post-footer">
+            <span>Positibong Pananaw</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+    Ginawa nang may ♡ at pangarap.
+    <br>
+    Aking Munting Mundo | 2026
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="postModal">
+
+    <div class="modal-content">
+
+        <h2>♡ Gumawa ng Bagong Post</h2>
+
+        <input
+        type="text"
+        id="postTitle"
+        placeholder="Pamagat ng post...">
+
+        <textarea
+        id="postDescription"
+        placeholder="Isulat ang iyong mensahe..."></textarea>
+
+        <input
+        type="url"
+        id="postImage"
+        placeholder="Ilagay ang link ng larawan (opsyonal)">
+
+        <div class="modal-actions">
+
+            <button class="add-btn" onclick="addPost()">
+                I-publish
+            </button>
+
+            <button
+            class="add-btn"
+            style="background:#aa8f78"
+            onclick="closeModal()">
+                Isara
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openModal() {
+    document.getElementById("postModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("postModal").style.display = "none";
+}
+
+function likePost(button) {
+    button.classList.toggle("liked");
+
+    button.innerHTML =
+    button.classList.contains("liked") ? "♥" : "♡";
+}
+
+function addPost() {
+
+    const title = document.getElementById("postTitle").value.trim();
+    const description = document.getElementById("postDescription").value.trim();
+    const image = document.getElementById("postImage").value.trim();
+
+    if (!title || !description) {
+        alert("Pakilagyan ng pamagat at mensahe ang iyong post!");
+        return;
+    }
+
+    const post = document.createElement("article");
+    post.className = "post";
+
+    if (image) {
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = title;
+
+        img.onerror = function() {
+            this.remove();
+        };
+
+        post.appendChild(img);
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = description;
+
+    const footer = document.createElement("div");
+    footer.className = "post-footer";
+
+    const category = document.createElement("span");
+    category.textContent = "Aking Post";
+
+    const like = document.createElement("button");
+    like.className = "like";
+    like.textContent = "♡";
+
+    like.onclick = function() {
+        likePost(this);
+    };
+
+    footer.append(category, like);
+
+    post.append(heading, paragraph, footer);
+
+    document.getElementById("board").prepend(post);
+
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postDescription").value = "";
+    document.getElementById("postImage").value = "";
+
+    closeModal();
+}
+
+</script>
+
+</body>
+</html>
